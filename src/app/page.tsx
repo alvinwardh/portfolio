@@ -25,6 +25,7 @@ import { Header } from "@/components/header";
 import { LanguageBars } from "@/components/languages";
 import { Popup } from "@/components/popup";
 import { Rich } from "@/components/rich";
+import { Wheel } from "@/components/wheel";
 import { caseStudies } from "@/content/case-studies";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
@@ -46,7 +47,7 @@ export default function Home() {
   const { education } = profile;
   return (
     <>
-      <Dots className="fixed inset-0 -z-10 h-full w-full" />
+      <Dots className="fixed inset-0 -z-10 h-lvh w-full" />
       <Header />
       <div className="home">
         <aside className="sidebar">
@@ -275,6 +276,7 @@ export default function Home() {
         </main>
       </div>
       <Footer />
+      <Wheel />
     </>
   );
 }

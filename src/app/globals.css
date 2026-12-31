@@ -23,11 +23,6 @@
   --teal: #0b6553;
   --header: 64px;
 }
-@media (max-width: 860px) {
-  :root {
-    --header: 52px;
-  }
-}
 
 .dark {
   color-scheme: dark;
@@ -48,6 +43,17 @@
   --tint-3: #17433c;
   --warm: #ffb08f;
   --teal: #8fe0cb;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header: 52px;
+    /* Solid, because blurring the moving dots is too heavy for phones. */
+    --glass: var(--bg);
+  }
+  .dark {
+    --glass: var(--bg);
+  }
 }
 
 @theme inline {
@@ -492,11 +498,283 @@
     font-weight: 500;
   }
   .footer {
+    overflow: clip;
     margin-top: 40px;
     padding-block: 56px 48px;
     border-radius: 40px 40px 0 0;
     background: var(--side);
     color: #fff;
+  }
+
+  /* Footer puzzles: messy dots that flip into line */
+  .fidget {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 372px;
+    align-items: center;
+    gap: 14px 64px;
+    margin-top: 44px;
+  }
+  .fidget-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+    padding-inline: 16px;
+    border: 1px solid #ffffff4d;
+    border-radius: 99px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .fidget-button-main {
+    border-color: #fff;
+    background: #fff;
+    color: #2440d8;
+  }
+  .fidget-board {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 12px;
+    border-radius: 28px;
+    background: #ffffff14;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .fidget-cell {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    perspective: 200px;
+    cursor: pointer;
+  }
+  .fidget-dot {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #a7b3ee;
+    translate: var(--x) var(--y);
+    transition:
+      translate 0.45s cubic-bezier(0.34, 1.7, 0.6, 1),
+      rotate 0.45s cubic-bezier(0.34, 1.4, 0.6, 1),
+      scale 0.45s cubic-bezier(0.34, 1.7, 0.6, 1),
+      border-radius 0.3s,
+      background 0.3s;
+  }
+  .fidget-on {
+    border-radius: 7px;
+    background: #fff;
+    translate: 0 0;
+    rotate: y 180deg;
+    scale: 1.25;
+  }
+  .fidget-wrong {
+    background: #ff9a6b;
+    animation: shake 0.4s;
+  }
+  .fidget-line {
+    position: absolute;
+    inset: 12px;
+    pointer-events: none;
+  }
+  .fidget-line polyline {
+    fill: none;
+    stroke: #ffb08f;
+    stroke-width: 0.14;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .fidget-done .fidget-dot {
+    animation: hop 0.5s calc(var(--i) * 35ms) ease-out;
+  }
+  .confetti {
+    position: absolute;
+    top: 45%;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    pointer-events: none;
+    opacity: 0;
+    animation: confetti 1.9s cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  @keyframes hop {
+    40% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes shake {
+    25%,
+    75% {
+      transform: translateX(-6px);
+    }
+    50% {
+      transform: translateX(6px);
+    }
+  }
+  @keyframes confetti {
+    0% {
+      opacity: 1;
+      transform: scale(0.4);
+    }
+    40% {
+      opacity: 1;
+      transform: translate(var(--x), var(--y)) rotate(calc(var(--spin) / 2));
+      animation-timing-function: ease-in;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(var(--x) * 1.25), 190px) rotate(var(--spin));
+    }
+  }
+
+  /* Section wheel */
+  .wheel-button {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 21;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--accent);
+    box-shadow: 0 4px 18px #0c0e1840;
+    cursor: pointer;
+    /* The browser's own long-press would get in the way of holding. */
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    transition:
+      opacity 0.25s,
+      scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0.25s;
+  }
+  .wheel-button-hidden {
+    opacity: 0;
+    scale: 0.6;
+    visibility: hidden;
+  }
+  .wheel-button:active {
+    scale: 0.92;
+  }
+  .wheel-progress {
+    position: absolute;
+    inset: 0;
+    rotate: -90deg;
+  }
+  .wheel-progress circle {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .wheel-button:active circle {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition: stroke-dashoffset 0.26s linear;
+  }
+  .wheel-hint {
+    position: absolute;
+    right: 64px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+  }
+  /* Shows for a few seconds the first time the button appears. */
+  .wheel-button:not(.wheel-button-hidden) .wheel-hint {
+    animation: hint 4s 0.4s;
+  }
+  @keyframes hint {
+    10%,
+    85% {
+      opacity: 1;
+    }
+  }
+  .wheel {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    background: #0c0e18b3;
+    color: #fff;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    animation: wheel-fade 0.18s;
+  }
+  .wheel-ring {
+    position: relative;
+    width: min(340px, calc(100vw - 32px));
+    aspect-ratio: 1;
+    animation: wheel-in 0.28s cubic-bezier(0.2, 1.2, 0.4, 1);
+  }
+  .wheel-ring circle {
+    fill: #12152af2;
+  }
+  .wheel-ring path {
+    fill: #1b2145;
+    transition: fill 0.12s;
+  }
+  .wheel-ring .wheel-active {
+    fill: #4a63f0;
+  }
+  .wheel-item {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 44px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 500;
+    white-space: nowrap;
+    translate: -50% -50%;
+    cursor: pointer;
+    transition: scale 0.15s;
+  }
+  .wheel-item-active {
+    scale: 1.1;
+  }
+  .wheel-label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    width: 48%;
+    margin: auto;
+    text-align: center;
+    pointer-events: none;
+  }
+  @keyframes wheel-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes wheel-in {
+    from {
+      scale: 0.7;
+      rotate: -25deg;
+    }
   }
 
   @media (hover: hover) {
@@ -522,6 +800,7 @@
       padding-inline: 20px;
     }
     .header {
+      backdrop-filter: none;
       gap: 4px;
       padding-inline: 16px;
       font-size: 16px;
@@ -531,7 +810,6 @@
     }
     .header[data-over-hero="true"] {
       background: none;
-      backdrop-filter: none;
       color: #fff;
     }
     .header[data-over-hero="true"] .header-me {
@@ -595,7 +873,6 @@
       font-size: 19px;
       border-radius: 0;
       background: var(--glass);
-      backdrop-filter: blur(14px);
     }
     .panel {
       padding: 20px 18px;
@@ -616,6 +893,16 @@
     }
     .study-open {
       position: static;
+    }
+    .fidget {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* Room for the longest message, so the board doesn't move when it's solved. */
+    .fidget-text {
+      min-height: 174px;
+    }
+    .popup::backdrop {
+      backdrop-filter: none;
     }
     .popup {
       width: 100%;

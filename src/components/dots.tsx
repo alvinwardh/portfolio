@@ -63,12 +63,13 @@ export function Dots({ onBlue = false, className }: { onBlue?: boolean; classNam
     };
 
     const loop = (ms: number) => {
-      draw(ms / 1000 + (onBlue ? 2 : 0));
+      draw(still.matches ? 2 : ms / 1000 + (onBlue ? 2 : 0));
       raf = visible && !still.matches ? requestAnimationFrame(loop) : 0;
     };
     const start = () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(loop);
+      // Draws right away, because a resize has just cleared the canvas.
+      loop(performance.now());
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;

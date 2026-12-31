@@ -32,6 +32,7 @@ All text lives in `src/content/`. No page code needs to change.
 | `case-studies.ts` | The three case studies                                |
 | `projects.ts`     | Project cards. Add `details` to a finished one to give it a popup |
 | `experience.ts`   | Work history                                          |
+| `puzzles.ts`      | Names, hints and messages of the footer puzzles       |
 
 After a change to `profile.ts` or `experience.ts`, update the downloadable CV too:
 

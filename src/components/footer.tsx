@@ -1,5 +1,6 @@
 import { Coffee, MapPin } from "lucide-react";
 import { Contacts } from "@/components/contacts";
+import { Fidget } from "@/components/fidget";
 import { profile } from "@/content/profile";
 
 export function Footer() {
@@ -21,7 +22,8 @@ export function Footer() {
           </p>
         </div>
       </div>
-      <p className="mt-10 text-[15px] text-[#e2e7ff]">© 2026 {profile.name}</p>
+      <Fidget />
+      <p className="mt-8 text-[15px] text-[#e2e7ff]">© 2026 {profile.name}</p>
     </footer>
   );
 }

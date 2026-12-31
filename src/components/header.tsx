@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { profile } from "@/content/profile";
+import { haptic } from "@/lib/haptic";
 
 const nav = [
   ["Case studies", "/#case-studies"],
@@ -14,6 +15,7 @@ const nav = [
 ];
 
 function toggleTheme() {
+  haptic();
   const dark = document.documentElement.classList.toggle("dark");
   try {
     localStorage.setItem("theme", dark ? "dark" : "light");
@@ -58,6 +60,7 @@ export function Header() {
       <a
         href="/Alvin-Wardhana-Utama-CV.pdf"
         download
+        onClick={() => haptic(15)}
         aria-label="Download CV"
         className="btn btn-cv"
       >
